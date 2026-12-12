@@ -7,9 +7,11 @@ import "./app.css";
   Add licensed Bodoni MT and Nexa files under public/fonts (see app.css).
 */
 
+
 const projects = [
   {
     name: "TransIndia Meridian",
+    city: "Mumbai",
     location: "Sion–Matunga, Mumbai",
     status: "Ongoing",
     type: "Residential",
@@ -18,6 +20,7 @@ const projects = [
   },
   {
     name: "The Grandeur",
+    city: "Chennai",
     location: "Arumbakkam, Chennai",
     status: "Ongoing",
     type: "Residential",
@@ -26,6 +29,7 @@ const projects = [
   },
   {
     name: "Golden Jubilee",
+    city: "Mumbai",
     location: "Mumbai",
     status: "Upcoming",
     type: "Residential",
@@ -34,6 +38,7 @@ const projects = [
   },
   {
     name: "Prince Tower A-Wing",
+    city: "Mumbai",
     location: "Dharavi, 90 Feet Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -44,6 +49,7 @@ const projects = [
   },
   {
     name: "Prince Tower B-Wing",
+    city: "Mumbai",
     location: "Dharavi, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -54,6 +60,7 @@ const projects = [
   },
   {
     name: "Aakar Apartment",
+    city: "Mumbai",
     location: "Mira Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -64,6 +71,7 @@ const projects = [
   },
   {
     name: "Prince Residency 1",
+    city: "Mumbai",
     location: "Sion, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -74,6 +82,7 @@ const projects = [
   },
   {
     name: "Prince City",
+    city: "Mumbai",
     location: "Mira Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -84,6 +93,7 @@ const projects = [
   },
   {
     name: "Prince Plaza",
+    city: "Mumbai",
     location: "Mira Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -94,6 +104,7 @@ const projects = [
   },
   {
     name: "Prince Park",
+    city: "Mumbai",
     location: "Sion/Dharavi, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -104,6 +115,7 @@ const projects = [
   },
   {
     name: "Raviraj Palms",
+    city: "Mumbai",
     location: "Mira Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -114,6 +126,7 @@ const projects = [
   },
   {
     name: "Prince Regency",
+    city: "Mumbai",
     location: "Mira Road, Mumbai",
     status: "Completed",
     type: "Residential",
@@ -123,6 +136,176 @@ const projects = [
     image: "PRINCE-REGENCY.jpg",
   },
 ];
+
+
+
+const awards = [
+  {
+    title: "Brand of the Year",
+    recipient: "TransIndia Group",
+    organisation: "Realty Quarter",
+    image: "/images/awards/brand-of-the-year-citation-transindia-group-realty-quarter.jpg",
+  },
+  {
+    title: "Distinguished Honour",
+    recipient: "TransIndia Group",
+    organisation: "Indian Penpals League",
+    image: "/images/awards/distinguished-leadership-honor-transindia-group-indian-penpals-league-memento.jpg",
+  },
+  {
+    title: "Event Excellence Appreciation",
+    recipient: "PVR Event Masters",
+    organisation: "Mumbai · 2024",
+    image: "/images/awards/event-excellence-appreciation-pvr-event-masters-mumbai-2024.jpg",
+  },
+  {
+    title: "Guinness World Record Holder",
+    recipient: "TransIndia WOW",
+    organisation: "Official World Record",
+    image: "/images/awards/guinness-world-record-holder-official-world-record-transindia-wow.jpg",
+  },
+  {
+    title: "Iconic Brands of Maharashtra",
+    recipient: "Most Promising Brand",
+    organisation: "IBMA Awards",
+    image: "/images/awards/iconic-brands-of-maharashtra-most-promising-brand-ibma-awards.jpg",
+  },
+  {
+    title: "Iconic Business Woman Award",
+    recipient: "Neela · Director",
+    organisation: "Bright Business Icon Awards",
+    image: "/images/awards/iconic-business-woman-award-neela-director-bright-business-icon.jpg",
+  },
+  {
+    title: "Iconic Project of the Year",
+    recipient: "TransIndia Meridian",
+    organisation: "Bright Realty Awards",
+    image: "/images/awards/iconic-project-of-the-year-transindia-meridian-bright-realty.jpg",
+  },
+  {
+    title: "Iconic Project of the Year",
+    recipient: "TransIndia Meridian",
+    organisation: "Mid-Day Icons",
+    image: "/images/awards/iconic-project-of-the-year-transindia-meridian-mid-day-icons.jpg",
+  },
+  {
+    title: "International Investor Meet Award",
+    recipient: "Excellence",
+    organisation: "Dubai HNI Meet · 2023",
+    image: "/images/awards/international-investor-meet-award-excellence-dubai-hni-meet-2023.jpg",
+  },
+  {
+    title: "Milestone Felicitation",
+    recipient: "TransIndia Group",
+    organisation: "Leadership & Legacy Honour",
+    image: "/images/awards/milestone-felicitation-plaque-transindia-group-leadership-legacy-honor.jpg",
+  },
+  {
+    title: "Real Estate Leadership 2023",
+    recipient: "Felicitation of Excellence",
+    organisation: "6th Leadership Awards",
+    image: "images/awards/real-estate-leadership-2023-felicitation-of-excellence-6th-leadership.jpg",
+  },
+];
+
+
+
+
+
+function Awards() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const awardsPerSlide = 5;
+  const maxIndex = Math.max(0, awards.length - awardsPerSlide);
+
+  const visibleAwards = awards.slice(
+    activeIndex,
+    activeIndex + awardsPerSlide
+  );
+
+  const nextSlide = () => {
+    setActiveIndex((current) =>
+      current >= maxIndex ? 0 : current + 1
+    );
+  };
+
+  const prevSlide = () => {
+    setActiveIndex((current) =>
+      current <= 0 ? maxIndex : current - 1
+    );
+  };
+
+  return (
+    <section className="section awards-section" id="awards">
+      <div className="container">
+
+        <div className="awards-heading">
+          <p className="eyebrow">Recognition & Excellence</p>
+          <h2>Awards & Recognition</h2>
+          <p>
+            Celebrating excellence, iconic developments and the trust
+            placed in TransIndia Group.
+          </p>
+        </div>
+
+        <div className="awards-carousel">
+
+          <button
+            className="awards-arrow awards-arrow--prev"
+            onClick={prevSlide}
+            aria-label="Previous awards"
+          >
+            ←
+          </button>
+
+          <div className="awards-grid">
+            {visibleAwards.map((award) => (
+              <div className="award-card" key={award.image}>
+                <div className="award-card__image">
+                  <img
+                    src={award.image}
+                    alt={award.title}
+                    onError={(e) => {
+                      console.error("Award image failed:", award.image);
+                    }}
+                  />
+                </div>
+
+                <div className="award-card__content">
+                  <h3>{award.title}</h3>
+                  <p>{award.recipient}</p>
+                  <span>{award.organisation}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            className="awards-arrow awards-arrow--next"
+            onClick={nextSlide}
+            aria-label="Next awards"
+          >
+            →
+          </button>
+
+        </div>
+
+        <div className="awards-pagination">
+          {Array.from({ length: maxIndex + 1 }).map((_, index) => (
+            <button
+              key={index}
+              className={activeIndex === index ? "active" : ""}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Go to awards slide ${index + 1}`}
+            />
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 
 
 function ImagePlaceholder({
@@ -261,30 +444,58 @@ function Hero() {
     </section>
   );
 }
+
 function ProjectFinder() {
-  const [location, setLocation] = useState("All Locations"),
-    [configuration, setConfiguration] = useState("Any Configuration"),
-    [type, setType] = useState("All Types"),
-    [status, setStatus] = useState("All Projects"),
-    [query, setQuery] = useState(""),
-    [showResults, setShowResults] = useState(false);
+  const [city, setCity] = useState("Mumbai");
+  const [configuration, setConfiguration] = useState("Any Configuration");
+  const [type, setType] = useState("All Types");
+  const [status, setStatus] = useState("All Projects");
+  const [query, setQuery] = useState("");
+  const [showResults, setShowResults] = useState(false);
+
   const results = useMemo(
     () =>
       projects.filter(
         (p) =>
-          (location === "All Locations" || p.location.includes(location)) &&
+          p.location.toLowerCase().includes(city.toLowerCase()) &&
           (configuration === "Any Configuration" ||
             p.configuration === configuration) &&
           (type === "All Types" || p.type === type) &&
           (status === "All Projects" || p.status === status) &&
           p.name.toLowerCase().includes(query.toLowerCase()),
       ),
-    [location, configuration, type, status, query],
+    [city, configuration, type, status, query],
   );
+
   return (
     <section className="finder-wrap" aria-label="Find your dream home">
       <div className="container">
+
+        {/* CITY TOGGLE */}
+        <div className="project-city-toggle">
+          <button
+            className={city === "Mumbai" ? "active" : ""}
+            onClick={() => {
+              setCity("Mumbai");
+              setShowResults(false);
+            }}
+          >
+            Mumbai
+          </button>
+
+          <button
+            className={city === "Chennai" ? "active" : ""}
+            onClick={() => {
+              setCity("Chennai");
+              setShowResults(false);
+            }}
+          >
+            Chennai
+          </button>
+        </div>
+
         <div className="project-finder">
+
           <div className="project-finder__title">
             <span className="finder-icon">⌕</span>
             <span>
@@ -293,20 +504,7 @@ function ProjectFinder() {
               dream home
             </span>
           </div>
-          <label className="finder-field">
-            <span>Location</span>
-            <select
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-            >
-              <option>All Locations</option>
-              <option>Mumbai</option>
-              <option>Sion–Matunga</option>
-              <option>Dharavi</option>
-              <option>Chennai</option>
-              <option>Arumbakkam</option>
-            </select>
-          </label>
+
           <label className="finder-field">
             <span>Configuration</span>
             <select
@@ -320,23 +518,32 @@ function ProjectFinder() {
               <option>4 BHK</option>
             </select>
           </label>
+
           <label className="finder-field">
             <span>Property Type</span>
-            <select value={type} onChange={(e) => setType(e.target.value)}>
+            <select
+              value={type}
+              onChange={(e) => setType(e.target.value)}
+            >
               <option>All Types</option>
               <option>Residential</option>
               <option>Commercial</option>
             </select>
           </label>
+
           <label className="finder-field">
             <span>Project Status</span>
-            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+            <select
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+            >
               <option>All Projects</option>
               <option>Ongoing</option>
               <option>Upcoming</option>
               <option>Completed</option>
             </select>
           </label>
+
           <button
             className="button button--gold finder-submit"
             onClick={() => {
@@ -344,15 +551,22 @@ function ProjectFinder() {
               requestAnimationFrame(() =>
                 document
                   .getElementById("finder-results")
-                  .scrollIntoView({ behavior: "smooth", block: "nearest" }),
+                  ?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest",
+                  })
               );
             }}
           >
             Explore projects <span>→</span>
           </button>
+
         </div>
+
         <div
-          className={`finder-results ${showResults ? "finder-results--open" : ""}`}
+          className={`finder-results ${
+            showResults ? "finder-results--open" : ""
+          }`}
           id="finder-results"
         >
           <div className="finder-results__top">
@@ -360,6 +574,7 @@ function ProjectFinder() {
               {results.length} matching{" "}
               {results.length === 1 ? "project" : "projects"}
             </span>
+
             <input
               type="search"
               aria-label="Search project names"
@@ -368,6 +583,7 @@ function ProjectFinder() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
+
           <div className="finder-results__list">
             {results.length ? (
               results.map((p) => (
@@ -382,10 +598,12 @@ function ProjectFinder() {
             )}
           </div>
         </div>
+
       </div>
     </section>
   );
 }
+
 function SectionHeading({ eyebrow, title, action, href = "#projects" }) {
   return (
     <div className="section-heading">
@@ -560,8 +778,6 @@ function Testimonials() {
   );
 }
 
-
-
 function CSR() {
   return (
     <section className="section csr-section" id="csr">
@@ -638,9 +854,6 @@ function CSR() {
   );
 }
 
-
-
-
 const newsArticles = [
   {
     publication: "Publication Name",
@@ -694,15 +907,6 @@ function InTheNews() {
     </section>
   );
 }
-
-
-
-
-
-
-
-
-
 
 function Lifestyle() {
   return (
@@ -988,7 +1192,7 @@ export default function App() {
         <Hero />
         <ProjectFinder />
         <FeaturedProjects />
-        <Legacy /> <Directors /> <Lifestyle /> <InTheNews /> <Testimonials /> <CSR />
+        <Legacy /> <Directors /> <Lifestyle /> <Awards /> <InTheNews /> <Testimonials /> <CSR />
         <Vision />
         <Insights />
         <Contact />

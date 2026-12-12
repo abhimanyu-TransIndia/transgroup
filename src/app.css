@@ -824,7 +824,7 @@ button {
 }
 
 .status--ongoing {
-    background: #a6c58c
+    background: #8edd4e
 }
 
 .status--upcoming {
@@ -832,7 +832,7 @@ button {
 }
 
 .status--completed {
-    background: #c8c4bb
+    background: #9cddb1
 }
 
 .project-card__content {
@@ -2083,5 +2083,308 @@ button {
 
   .csr-intro h3 {
     font-size: 29px;
+  }
+}
+
+
+/* =========================================
+   AWARDS & RECOGNITION
+========================================= */
+
+.awards-section {
+  background: #090909;
+  color: var(--ivory);
+  padding: 110px 0;
+  overflow: hidden;
+}
+
+/* HEADING */
+
+.awards-heading {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.awards-heading .eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.awards-heading h2 {
+  font-family: "Bodoni MT", serif;
+  font-size: clamp(38px, 4.5vw, 58px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.awards-heading h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto 0;
+}
+
+.awards-heading > p:last-child {
+  max-width: 540px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CAROUSEL */
+
+.awards-carousel {
+  position: relative;
+  padding: 0 45px;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* AWARD CARD */
+
+.award-card {
+  min-width: 0;
+  background: #111;
+  border: 1px solid rgba(190, 150, 65, 0.25);
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.award-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.award-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  overflow: hidden;
+  background: #171717;
+}
+
+.award-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.award-card:hover .award-card__image img {
+  transform: scale(1.05);
+}
+
+/* CARD TEXT */
+
+.award-card__content {
+  min-height: 125px;
+  padding: 20px 13px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.award-card__content h3 {
+  font-family: "Bodoni MT", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ivory);
+  margin: 0 0 12px;
+}
+
+.award-card__content p {
+  color: #d7c49a;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.award-card__content span {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* NAVIGATION ARROWS */
+
+.awards-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(190, 150, 65, 0.55);
+  border-radius: 50%;
+  background: #111;
+  color: var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+
+.awards-arrow:hover {
+  background: var(--gold);
+  color: #111;
+  border-color: var(--gold);
+}
+
+.awards-arrow--prev {
+  left: 0;
+}
+
+.awards-arrow--next {
+  right: 0;
+}
+
+/* PAGINATION */
+
+.awards-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.awards-pagination button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.awards-pagination button.active {
+  background: var(--gold);
+  transform: scale(1.2);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .awards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .awards-section {
+    padding: 75px 0;
+  }
+
+  .awards-heading {
+    margin-bottom: 40px;
+    padding: 0 15px;
+  }
+
+  .awards-carousel {
+    padding: 0 35px;
+  }
+
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .awards-grid .award-card:nth-child(n + 2) {
+    display: none;
+  }
+
+  .award-card__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .award-card__content {
+    min-height: 110px;
+  }
+
+  .awards-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .awards-pagination {
+    margin-top: 25px;
+  }
+}
+
+/* css toggle button  */
+
+/* =========================================
+   PROJECT CITY TOGGLE
+========================================= */
+
+.project-city-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto 22px;
+  width: fit-content;
+  border: 1px solid rgba(190, 150, 65, 0.4);
+  padding: 4px;
+  background: #111;
+}
+
+.project-city-toggle button {
+  min-width: 150px;
+  padding: 14px 30px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: "Nexa", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-city-toggle button:hover {
+  color: var(--gold);
+}
+
+.project-city-toggle button.active {
+  background: var(--gold);
+  color: #111;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .project-city-toggle {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .project-city-toggle button {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    font-size: 10px;
   }
 }
